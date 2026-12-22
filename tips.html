@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小费计算器 · Jing 的小站</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f3f7f1;
+    color: #34423a;
+    line-height: 1.6;
+    padding: 32px 20px 56px;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  h1 { font-size: 26px; text-align: center; margin-bottom: 6px; }
+  .sub { text-align: center; color: #718579; font-size: 14px; margin-bottom: 28px; }
+  .total-card {
+    background: linear-gradient(160deg, #6fa287, #4e7a63);
+    color: #fff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(78,122,99,.35);
+    margin-bottom: 24px;
+  }
+  .total-label { font-size: 14px; opacity: .85; }
+  .total { font-size: 48px; font-weight: 700; line-height: 1.2; }
+  .count { font-size: 14px; opacity: .85; }
+  .add-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  input {
+    flex: 1;
+    font-size: 20px;
+    padding: 14px 16px;
+    border: 2px solid #dce8da;
+    border-radius: 14px;
+    background: #fff;
+    color: #34423a;
+    outline: none;
+    min-width: 0;
+  }
+  input:focus { border-color: #6fa287; }
+  button {
+    font-size: 17px;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 22px;
+    cursor: pointer;
+    background: #6fa287;
+    color: #fff;
+    font-weight: 600;
+  }
+  button:active { transform: scale(.97); }
+  .quick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .quick button {
+    background: #fff;
+    color: #4e7a63;
+    border: 1.5px solid #cfe0cf;
+    padding: 8px 16px;
+    font-size: 15px;
+    border-radius: 999px;
+  }
+  .list-card {
+    background: #fff;
+    border: 1px solid #dce8da;
+    border-radius: 16px;
+    padding: 8px 20px;
+    margin-bottom: 16px;
+  }
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef3ec;
+    font-size: 17px;
+  }
+  .item:last-child { border-bottom: none; }
+  .item .del {
+    background: none;
+    color: #b5c4b8;
+    font-size: 20px;
+    padding: 2px 8px;
+  }
+  .empty { text-align: center; color: #9db3a4; padding: 28px 0; font-size: 15px; }
+  .actions { display: flex; gap: 10px; }
+  .actions button { flex: 1; background: #fff; color: #718579; border: 1.5px solid #dce8da; font-weight: 500; }
+  .back { display: block; text-align: center; margin-top: 28px; color: #4e7a63; text-decoration: none; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧾 小费计算器</h1>
+  <p class="sub">输入每一笔小费，自动算总和</p>
+
+  <div class="total-card">
+    <div class="total-label">今日小费总计</div>
+    <div class="total" id="total">0.0</div>
+    <div class="count" id="count">共 0 笔</div>
+  </div>
+
+  <div class="add-row">
+    <input id="amount" type="number" inputmode="decimal" step="0.1" min="0" placeholder="例如 3.6">
+    <button id="add">添加</button>
+  </div>
+
+  <div class="quick" id="quick"></div>
+
+  <div class="list-card" id="list"></div>
+
+  <div class="actions">
+    <button id="undo">撤销上一笔</button>
+    <button id="clear">清空重算</button>
+  </div>
+
+  <a class="back" href="index.html">← 回到 Jing 的小站</a>
+</div>
+
+<script>
+  const KEY = "tips-" + new Date().toISOString().slice(0, 10);
+  let tips = JSON.parse(localStorage.getItem(KEY) || "[]");
+
+  const totalEl = document.getElementById("total");
+  const countEl = document.getElementById("count");
+  const listEl = document.getElementById("list");
+  const input = document.getElementById("amount");
+
+  function save() { localStorage.setItem(KEY, JSON.stringify(tips)); }
+
+  function render() {
+    const sum = tips.reduce((a, b) => a + b, 0);
+    totalEl.textContent = sum.toFixed(1);
+    countEl.textContent = "共 " + tips.length + " 笔";
+    if (tips.length === 0) {
+      listEl.innerHTML = '<div class="empty">还没有记录，输入第一笔吧</div>';
+      return;
+    }
+    listEl.innerHTML = tips.map((t, i) =>
+      '<div class="item"><span>第 ' + (i + 1) + ' 笔</span><span>' + t.toFixed(1) +
+      ' <button class="del" data-i="' + i + '" aria-label="删除">×</button></span></div>'
+    ).join("");
+    listEl.querySelectorAll(".del").forEach(btn => {
+      btn.onclick = () => { tips.splice(+btn.dataset.i, 1); save(); render(); };
+    });
+  }
+
+  function add(value) {
+    const v = parseFloat(value);
+    if (isNaN(v) || v <= 0) return;
+    tips.push(Math.round(v * 10) / 10);
+    save(); render();
+  }
+
+  document.getElementById("add").onclick = () => { add(input.value); input.value = ""; input.focus(); };
+  input.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("add").click(); });
+  document.getElementById("undo").onclick = () => { tips.pop(); save(); render(); };
+  document.getElementById("clear").onclick = () => {
+    if (tips.length && confirm("确定清空今天的记录吗？")) { tips = []; save(); render(); }
+  };
+
+  [1, 2, 3, 5, 10].forEach(v => {
+    const b = document.createElement("button");
+    b.textContent = "+ " + v;
+    b.onclick = () => add(v);
+    document.getElementById("quick").appendChild(b);
+  });
+
+  render();
+</script>
+</body>
+</html>
