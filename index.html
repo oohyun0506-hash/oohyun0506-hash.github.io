@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jing 的小站</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f3f7f1;
+    color: #34423a;
+    line-height: 1.7;
+  }
+  .hero {
+    text-align: center;
+    padding: 80px 24px 56px;
+    background: linear-gradient(160deg, #f8fbf6 0%, #e0eee0 100%);
+  }
+  .avatar {
+    width: 96px; height: 96px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #6fa287, #4e7a63);
+    color: #fff;
+    font-size: 40px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba(78,122,99,.35);
+  }
+  h1 { font-size: 34px; letter-spacing: 2px; margin-bottom: 8px; }
+  .tagline { color: #718579; font-size: 16px; }
+  .gold-line { width: 56px; height: 2px; background: #6fa287; margin: 24px auto 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 72px; }
+  section { margin-bottom: 40px; }
+  h2 { font-size: 20px; margin-bottom: 14px; letter-spacing: 1px; }
+  h2::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6fa287; margin-right: 10px; vertical-align: 2px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid #dce8da;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(80,120,95,.08);
+  }
+  .card .icon { font-size: 26px; margin-bottom: 10px; }
+  .card h3 { font-size: 16px; margin-bottom: 6px; }
+  .card p { font-size: 14px; color: #718579; }
+  footer { text-align: center; padding: 28px; color: #9db3a4; font-size: 13px; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="avatar">J</div>
+    <h1>Jing</h1>
+    <p class="tagline">慢慢生活，认真休息。</p>
+    <div class="gold-line"></div>
+  </header>
+  <main>
+    <section>
+      <h2>关于我</h2>
+      <p>你好，我是 Jing。这里是我的小站，记录生活里喜欢的东西：一个舒服的家、想去的地方，和慢慢学的新技能。</p>
+    </section>
+    <section>
+      <h2>我喜欢的</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🏠</div>
+          <h3>家居与装修</h3>
+          <p>轻奢现代风，奶油白配胡桃木，家里要温馨也要整洁。</p>
+        </div>
+        <div class="card">
+          <div class="icon">✈️</div>
+          <h3>旅行</h3>
+          <p>想走走看看，慢慢逛，不赶行程。</p>
+        </div>
+        <div class="card">
+          <div class="icon">💻</div>
+          <h3>学新东西</h3>
+          <p>正在学习使用 GitHub，这是我的第一个小网页。</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>最近在做</h2>
+      <p>· 规划一个 66 平的两室一厅<br>· 学习 GitHub 和做网页<br>· 给自己留一点休息的时间</p>
+    </section>
+  </main>
+  <footer>© 2026 Jing · 用 GitHub Pages 发布</footer>
+</body>
+</html>
